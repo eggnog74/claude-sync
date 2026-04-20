@@ -47,6 +47,8 @@ test('upsertRow adds machine column and query helpers classify rows', () => {
   cat = upsertRow(cat, 'skills', 'alpha', 'laptop', {
     status: 'installed', version: '1.0.0', hash: 'sha256:BBB', // drift
   });
+  assert.equal(cat.skills.alpha.disposition, 'baseline');
+  assert.equal(cat.skills.alpha.canonical_hash, 'sha256:aaa');
 
   cat = upsertRow(cat, 'skills', 'beta', 'laptop', {
     status: 'installed', version: '0.1.0', hash: 'sha256:beta',
