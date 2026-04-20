@@ -8,9 +8,9 @@
     "claude-sync": "./run.js"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/**/*.test.js",
     "test:unit": "node --test test/*.test.js",
-    "test:e2e": "node --test test/e2e/"
+    "test:e2e": "node --test test/e2e/**/*.test.js"
   },
   "dependencies": {
     "js-yaml": "^4.1.0",
