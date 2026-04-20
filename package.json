@@ -1,0 +1,24 @@
+{
+  "name": "claude-sync",
+  "version": "0.1.0",
+  "description": "N-machine sync for Claude Code skills, slash commands, and coms.",
+  "type": "module",
+  "main": "run.js",
+  "bin": {
+    "claude-sync": "./run.js"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "test:unit": "node --test test/*.test.js",
+    "test:e2e": "node --test test/e2e/"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "mri": "^1.2.0",
+    "simple-git": "^3.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
