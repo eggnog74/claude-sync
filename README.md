@@ -117,11 +117,17 @@ This will alert you to missing or stale bundles.
 
 `claude-sync` supersedes the prior ad-hoc `claude-ops` repo pattern. Where `claude-ops` required manual git push/pull and merging of skill directories, `claude-sync` automates conflict detection, versioning, and coms via structured schemas. Both are Git-backed; `claude-sync` is the publishable, version-controlled approach.
 
-## Known limitations
+## Known limitations (v0.1.0)
 
-- Phase 7.2 will expand this section with conflict resolution edge cases, multi-master reconciliation, and network partition behavior.
-- Coms are stored in plaintext; encryption will be added in a later release.
-- The catalog assumes skills are versioned; unversioned skills will be treated as machine-local.
+- **No plugin-install reconciliation.** Use `/install-stack` from `claude-ops` separately.
+- **No MCP server sync.** Each machine manages its own MCP config.
+- **No automatic conflict resolution.** `coms/chat.md` conflicts surface raw git markers.
+- **No master-role transfer.** Swap `master_machine` in `cluster.yml` by hand if needed.
+- **No machine-leave flow.** Remove a machine by hand-editing `cluster.yml` and the per-row `machines` columns.
+- **No signed commits.**
+- **Windows paths tested on OneDrive-mounted repos; plain `C:\` expected to work. Other Windows configurations not yet validated.**
+- **E2E tests 05, 06, 10, 11 are partial smokes.** They verify the happy path but defer multi-step re-entry (05, 06) and multi-process orchestration (10, 11) — see comments in `test/e2e/`.
+- **Third-machine fresh install not yet validated.** Cluster has been tested 1→2 machines; 3+ machines should work but isn't in CI.
 
 ## See also
 
