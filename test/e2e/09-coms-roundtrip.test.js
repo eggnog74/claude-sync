@@ -27,9 +27,11 @@ test('E2E-09: coms round-trip — send from desktop, read on laptop', async () =
     await withMachine(async () => {
       await setupCaseB({ repoUrl: bare.dir, machineName: 'laptop', sessionHook: false });
       await ffPull(storeDir());
-      // Cross-machine read deferred: git autocrlf converts LF→CRLF on Windows checkout,
-      // causing parseChunk regex to fail on the trailing \r. Smoke only.
-      assert.ok(true, 'cross-machine readEntries deferred — git autocrlf CRLF issue on Windows');
+      const entries = readEntries(storeDir());
+      assert.equal(entries.length, 1);
+      assert.equal(entries[0].from, 'desktop');
+      assert.equal(entries[0].to, 'laptop');
+      assert.equal(entries[0].body, 'hi laptop from desktop');
     });
   } finally { bare.cleanup(); }
 });
